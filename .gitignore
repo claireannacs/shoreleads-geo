@@ -1,0 +1,23 @@
+# Environment files: only the templates are committed
+.env*
+!.env.example
+
+# Local agent/editor configuration
+.claude/
+CLAUDE.md
+.vscode/
+.idea/
+
+# Downloaded and derived data
+data-pipeline/data/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+.DS_Store

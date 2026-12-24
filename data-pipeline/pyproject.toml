@@ -1,0 +1,37 @@
+[project]
+name = "data-pipeline"
+version = "0.1.0"
+description = "Geospatial loading and extraction tools for ShoreLeads Geo"
+requires-python = ">=3.10"
+dependencies = [
+    "geopandas",
+    "shapely",
+    "rasterio",
+    "sqlalchemy>=2.0",
+    "geoalchemy2",
+    "psycopg2-binary",
+    "python-dotenv",
+    "pyproj",
+    "boto3",
+    "botocore",
+    "osmium",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+extend-select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = [
+    "integration: requires a live, Alembic-migrated Postgres; run with `pytest -m integration`",
+]

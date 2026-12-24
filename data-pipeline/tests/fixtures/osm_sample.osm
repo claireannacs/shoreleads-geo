@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="synthetic-test-fixture">
+  <!-- Way 100: closed, building=house -> should be extracted -->
+  <node id="1" lat="43.3300" lon="-79.8000" />
+  <node id="2" lat="43.3301" lon="-79.8000" />
+  <node id="3" lat="43.3301" lon="-79.7999" />
+  <node id="4" lat="43.3300" lon="-79.7999" />
+  <way id="100">
+    <nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/><nd ref="1"/>
+    <tag k="building" v="house"/>
+  </way>
+
+  <!-- Way 101: closed, building=apartments -> should be extracted -->
+  <node id="5" lat="43.3302" lon="-79.8000" />
+  <node id="6" lat="43.3303" lon="-79.8000" />
+  <node id="7" lat="43.3303" lon="-79.7999" />
+  <node id="8" lat="43.3302" lon="-79.7999" />
+  <way id="101">
+    <nd ref="5"/><nd ref="6"/><nd ref="7"/><nd ref="8"/><nd ref="5"/>
+    <tag k="building" v="apartments"/>
+  </way>
+
+  <!-- Way 102: closed, building=yes (untagged subtype) -> should be extracted -->
+  <node id="9" lat="43.3304" lon="-79.8000" />
+  <node id="10" lat="43.3305" lon="-79.8000" />
+  <node id="11" lat="43.3305" lon="-79.7999" />
+  <node id="12" lat="43.3304" lon="-79.7999" />
+  <way id="102">
+    <nd ref="9"/><nd ref="10"/><nd ref="11"/><nd ref="12"/><nd ref="9"/>
+    <tag k="building" v="yes"/>
+  </way>
+
+  <!-- Way 103: closed, landuse=residential, no building tag -> should be extracted -->
+  <node id="13" lat="43.3306" lon="-79.8000" />
+  <node id="14" lat="43.3307" lon="-79.8000" />
+  <node id="15" lat="43.3307" lon="-79.7999" />
+  <node id="16" lat="43.3306" lon="-79.7999" />
+  <way id="103">
+    <nd ref="13"/><nd ref="14"/><nd ref="15"/><nd ref="16"/><nd ref="13"/>
+    <tag k="landuse" v="residential"/>
+  </way>
+
+  <!-- Way 104: closed, no building/landuse tags at all -> should be skipped -->
+  <node id="17" lat="43.3308" lon="-79.8000" />
+  <node id="18" lat="43.3309" lon="-79.8000" />
+  <node id="19" lat="43.3309" lon="-79.7999" />
+  <node id="20" lat="43.3308" lon="-79.7999" />
+  <way id="104">
+    <nd ref="17"/><nd ref="18"/><nd ref="19"/><nd ref="20"/><nd ref="17"/>
+    <tag k="highway" v="residential"/>
+  </way>
+
+  <!-- Way 105: NOT closed, tagged building=shed -> should be skipped (not a footprint polygon) -->
+  <node id="21" lat="43.3310" lon="-79.8000" />
+  <node id="22" lat="43.3310" lon="-79.7999" />
+  <way id="105">
+    <nd ref="21"/><nd ref="22"/>
+    <tag k="building" v="shed"/>
+  </way>
+
+  <!-- Way 106: closed, BOTH building=house and landuse=residential on the
+       same way -> should be extracted with both fields populated -->
+  <node id="23" lat="43.3311" lon="-79.8000" />
+  <node id="24" lat="43.3312" lon="-79.8000" />
+  <node id="25" lat="43.3312" lon="-79.7999" />
+  <node id="26" lat="43.3311" lon="-79.7999" />
+  <way id="106">
+    <nd ref="23"/><nd ref="24"/><nd ref="25"/><nd ref="26"/><nd ref="23"/>
+    <tag k="building" v="house"/>
+    <tag k="landuse" v="residential"/>
+  </way>
+
+  <!-- Way 900 + relation 200: multipolygon relation tagged building=house,
+       with the tag on the RELATION (real-world convention), not on member
+       way 900 itself -> way 900 must NOT appear in results, since
+       _TaggedWayHandler deliberately doesn't handle relations. Proves the
+       documented "ways only" scope decision is actually enforced. -->
+  <node id="27" lat="43.3313" lon="-79.8000" />
+  <node id="28" lat="43.3314" lon="-79.8000" />
+  <node id="29" lat="43.3314" lon="-79.7999" />
+  <node id="30" lat="43.3313" lon="-79.7999" />
+  <way id="900">
+    <nd ref="27"/><nd ref="28"/><nd ref="29"/><nd ref="30"/><nd ref="27"/>
+  </way>
+  <relation id="200">
+    <member type="way" ref="900" role="outer"/>
+    <tag k="type" v="multipolygon"/>
+    <tag k="building" v="house"/>
+  </relation>
+
+  <!-- Way 107: closed, building=no -> an explicit negative assertion, not
+       an absence of the tag. Extraction passes
+       it through verbatim. -->
+  <node id="31" lat="43.3315" lon="-79.8000" />
+  <node id="32" lat="43.3316" lon="-79.8000" />
+  <node id="33" lat="43.3316" lon="-79.7999" />
+  <node id="34" lat="43.3315" lon="-79.7999" />
+  <way id="107">
+    <nd ref="31"/><nd ref="32"/><nd ref="33"/><nd ref="34"/><nd ref="31"/>
+    <tag k="building" v="no"/>
+  </way>
+</osm>

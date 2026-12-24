@@ -1,0 +1,12 @@
+name: shoreleads-geo
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - geopandas
+  - shapely
+  - rasterio
+  - pyosmium
+  - pip
+  - pip:
+      - -e ".[dev]"

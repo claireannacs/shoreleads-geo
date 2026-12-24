@@ -1,0 +1,13 @@
+{
+  "type": "FeatureCollection",
+  "name": "municipal_boundary_sample",
+  "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+  "features": [
+    {"type": "Feature", "properties": {"OGF_ID": 1001, "MUNICIPAL_NAME": "Burlington", "MUNICIPAL_TYPE": "Lower Tier Municipality", "MUNICIPAL_AREA_EXTENT_TYPE": "Mainland"}, "geometry": {"type": "Polygon", "coordinates": [[[-79.84, 43.31], [-79.78, 43.31], [-79.78, 43.36], [-79.84, 43.36], [-79.84, 43.31]]]}},
+    {"type": "Feature", "properties": {"OGF_ID": 1002, "MUNICIPAL_NAME": "Oakville", "MUNICIPAL_TYPE": "Lower Tier Municipality", "MUNICIPAL_AREA_EXTENT_TYPE": "Mainland"}, "geometry": {"type": "Polygon", "coordinates": [[[-79.73, 43.42], [-79.63, 43.42], [-79.63, 43.49], [-79.73, 43.49], [-79.73, 43.42]]]}},
+    {"type": "Feature", "properties": {"OGF_ID": 1003, "MUNICIPAL_NAME": "Niagara-on-the-Lake", "MUNICIPAL_TYPE": "Lower Tier Municipality", "MUNICIPAL_AREA_EXTENT_TYPE": "Mainland"}, "geometry": {"type": "Polygon", "coordinates": [[[-79.15, 43.2], [-79.05, 43.2], [-79.05, 43.27], [-79.15, 43.27], [-79.15, 43.2]]]}},
+    {"type": "Feature", "properties": {"OGF_ID": 1004, "MUNICIPAL_NAME": "Niagara-on-the-Lake", "MUNICIPAL_TYPE": "Lower Tier Municipality", "MUNICIPAL_AREA_EXTENT_TYPE": "Water"}, "geometry": {"type": "Polygon", "coordinates": [[[-79.05, 43.2], [-79.0, 43.2], [-79.0, 43.27], [-79.05, 43.27], [-79.05, 43.2]]]}},
+    {"type": "Feature", "properties": {"OGF_ID": 1005, "MUNICIPAL_NAME": "Niagara-on-the-Lake", "MUNICIPAL_TYPE": "Lower Tier Municipality", "MUNICIPAL_AREA_EXTENT_TYPE": "Islands"}, "geometry": {"type": "Polygon", "coordinates": [[[-79.015, 43.235], [-79.005, 43.235], [-79.005, 43.245], [-79.015, 43.245], [-79.015, 43.235]]]}},
+    {"type": "Feature", "properties": {"OGF_ID": 2001, "MUNICIPAL_NAME": "Milton", "MUNICIPAL_TYPE": "Lower Tier Municipality", "MUNICIPAL_AREA_EXTENT_TYPE": "Mainland"}, "geometry": {"type": "Polygon", "coordinates": [[[-79.92, 43.5], [-79.82, 43.5], [-79.82, 43.55], [-79.92, 43.55], [-79.92, 43.5]]]}}
+  ]
+}
